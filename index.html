@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f766e"><meta name="description" content="SmartSpend AI - إدارة مصروفاتك بسهولة">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png">
+<title>SmartSpend AI</title>
+<style>
+:root{color-scheme:light;--bg:#f4f7f8;--card:#fff;--text:#142b31;--muted:#71838a;--line:#e3eaec;--teal:#0f9f91;--teal2:#d9f5ef;--red:#d84d5b;--shadow:0 10px 30px #173b4010}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:980px;margin:auto;padding:18px 16px 90px}.header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:11px;font-weight:850;font-size:23px}.logo{width:46px;height:46px;border-radius:15px;background:var(--teal);color:white;display:grid;place-items:center;font-size:25px}.sub{color:var(--muted);font-size:13px;font-weight:400}.head-actions{display:flex;gap:8px}.btn{border:0;border-radius:12px;background:var(--teal);color:white;padding:11px 15px;font-weight:700}.btn.alt{background:var(--card);color:var(--text);border:1px solid var(--line)}.nav{display:flex;gap:8px;margin:22px 0;overflow:auto}.nav button{white-space:nowrap;background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:12px;padding:10px 16px}.nav button.active{background:var(--teal);color:white;border-color:var(--teal)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:17px;box-shadow:var(--shadow);min-width:0}.label{font-size:13px;color:var(--muted)}.value{font-size:clamp(20px,4vw,29px);font-weight:850;margin-top:8px;overflow-wrap:anywhere}.section{margin-top:16px}.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.section-title h2{font-size:17px;margin:0}.list-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.list-item:last-child{border-bottom:0}.emoji{width:42px;height:42px;border-radius:14px;background:var(--teal2);display:grid;place-items:center;font-size:21px;flex-shrink:0}.iteminfo{flex:1;min-width:0}.iteminfo strong{display:block;overflow-wrap:anywhere}.iteminfo small{color:var(--muted)}.amount{font-weight:800;white-space:nowrap}.delete{border:0;background:transparent;color:var(--muted);font-size:20px}.form{display:grid;grid-template-columns:1fr 1fr;gap:10px}.form .wide{grid-column:1/-1}input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text)}.bar{height:12px;background:var(--line);border-radius:20px;overflow:hidden;margin:12px 0}.fill{height:100%;background:var(--teal);border-radius:20px}.chart{height:150px;display:flex;align-items:end;gap:9px;padding:12px 0}.col{height:100%;flex:1;display:flex;align-items:center;justify-content:end;flex-direction:column;gap:5px}.shape{width:min(36px,90%);min-height:3px;background:var(--teal);border-radius:7px 7px 2px 2px}.col small{font-size:11px;color:var(--muted)}.insight{background:#e2f6f1;border:1px solid #c5e9e1;color:#17675e;border-radius:15px;padding:14px;line-height:1.7}.hidden{display:none!important}.empty{padding:18px 0;color:var(--muted);font-size:14px}.footer{color:var(--muted);font-size:12px;text-align:center;margin-top:20px}
+@media(max-width:600px){.wrap{padding:14px 12px 85px}.grid{grid-template-columns:1fr 1fr}.grid .card:last-child{grid-column:1/-1}.form{grid-template-columns:1fr}.form .wide{grid-column:auto}.brand{font-size:20px}.card{padding:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="header">
+<div class="brand"><div class="logo">₪</div><div>SmartSpend <span style="color:var(--teal)">AI</span><div class="sub" data-t="tagline">رفيقك لإدارة المصروفات</div></div></div>
+<div class="head-actions"><button class="btn alt" id="lang">EN</button><button class="btn alt" id="export" data-t="export">تصدير CSV</button></div>
+</header>
+<nav class="nav"><button class="active" data-page="home" data-t="home">الرئيسية</button><button data-page="expenses" data-t="expenses">المصروفات</button><button data-page="budget" data-t="budget">الميزانية</button></nav>
+<section id="home">
+<div class="grid">
+<div class="card"><div class="label" data-t="spent">مصروفات هذا الشهر</div><div class="value" id="total">0</div></div>
+<div class="card"><div class="label" data-t="budgetLabel">الميزانية الشهرية</div><div class="value" id="budgetVal">0</div></div>
+<div class="card"><div class="label" data-t="remaining">المتبقي</div><div class="value" id="remain">0</div></div>
+</div>
+<div class="card section"><div class="section-title"><h2 data-t="weekly">ملخص آخر 7 أيام</h2></div><div class="chart" id="chart"></div></div>
+<div class="insight section" id="insight"></div>
+<div class="card section"><div class="section-title"><h2 data-t="recent">أحدث المصروفات</h2><button class="btn alt" data-go="expenses" data-t="all">عرض الكل</button></div><div id="recent"></div></div>
+</section>
+<section id="expenses" class="hidden">
+<div class="card"><div class="section-title"><h2 data-t="add">إضافة مصروف</h2></div>
+<form id="expenseForm" class="form">
+<input class="wide" id="desc" placeholder="وصف المصروف، مثال: قهوة" required>
+<input id="amount" type="number" min="0.01" step="0.01" placeholder="المبلغ" required>
+<select id="category"><option value="Food">طعام</option><option value="Transport">مواصلات</option><option value="Shopping">تسوق</option><option value="Bills">فواتير</option><option value="Entertainment">ترفيه</option><option value="Health">صحة</option><option value="Work">عمل</option><option value="Other">أخرى</option></select>
+<input class="wide" id="date" type="date" required><button class="btn wide" type="submit" data-t="addBtn">إضافة المصروف</button>
+</form></div>
+<div class="card section"><div class="section-title"><h2 data-t="records">سجل المصروفات</h2></div><input id="search" placeholder="بحث عن مصروف..."><div id="list"></div></div>
+</section>
+<section id="budget" class="hidden">
+<div class="card"><h2 data-t="budgetSetup">تحديد الميزانية</h2><p class="sub" data-t="budgetHint">حدد ميزانيتك الشهرية لتتابع إنفاقك.</p><form id="budgetForm" class="form"><input class="wide" id="budgetInput" type="number" min="1" required placeholder="الميزانية"><button class="btn wide" type="submit" data-t="saveBudget">حفظ الميزانية</button></form></div>
+<div class="card section"><div class="section-title"><strong data-t="usage">استهلاك الميزانية</strong><strong id="percent">0%</strong></div><div class="bar"><div class="fill" id="fill" style="width:0"></div></div><div class="sub" id="budgetNote"></div></div>
+</section>
+<div class="footer" data-t="local">نسخة تجريبية · تُحفظ البيانات على هذا الجهاز</div>
+</div>
+<script>
+const translations={
+ar:{tagline:"رفيقك لإدارة المصروفات",export:"تصدير CSV",home:"الرئيسية",expenses:"المصروفات",budget:"الميزانية",spent:"مصروفات هذا الشهر",budgetLabel:"الميزانية الشهرية",remaining:"المتبقي",weekly:"ملخص آخر 7 أيام",recent:"أحدث المصروفات",all:"عرض الكل",add:"إضافة مصروف",records:"سجل المصروفات",budgetSetup:"تحديد الميزانية",budgetHint:"حدد ميزانيتك الشهرية لتتابع إنفاقك.",saveBudget:"حفظ الميزانية",usage:"استهلاك الميزانية",local:"نسخة تجريبية · تُحفظ البيانات على هذا الجهاز",empty:"لا توجد مصروفات بعد.",searchEmpty:"لا توجد نتائج.",addBtn:"إضافة المصروف",categories:{Food:"طعام",Transport:"مواصلات",Shopping:"تسوق",Bills:"فواتير",Entertainment:"ترفيه",Health:"صحة",Work:"عمل",Other:"أخرى"},days:["أح","إث","ثل","أر","خم","جم","سب"],insight:"سجّلت {n} مصروفات. المتبقي من ميزانيتك {r}.",over:"تجاوزت الميزانية بمقدار {r}.",delete:"حذف"},
+en:{tagline:"Your personal expense companion",export:"Export CSV",home:"Home",expenses:"Expenses",budget:"Budget",spent:"Spent this month",budgetLabel:"Monthly budget",remaining:"Remaining",weekly:"Last 7 days",recent:"Recent expenses",all:"View all",add:"Add expense",records:"Expense records",budgetSetup:"Set your budget",budgetHint:"Set a monthly budget to track spending.",saveBudget:"Save budget",usage:"Budget usage",local:"Demo · Data saved on this device",empty:"No expenses yet.",searchEmpty:"No results.",addBtn:"Add expense",categories:{Food:"Food",Transport:"Transport",Shopping:"Shopping",Bills:"Bills",Entertainment:"Entertainment",Health:"Health",Work:"Work",Other:"Other"},days:["Su","Mo","Tu","We","Th","Fr","Sa"],insight:"You recorded {n} expenses. You have {r} left.",over:"You exceeded your budget by {r}.",delete:"Delete"}
+};
+const $=id=>document.getElementById(id);let lang="ar",currency="SEK",expenses=[],budget=2500;
+try{expenses=JSON.parse(localStorage.getItem("smartspend_expenses")||"[]");budget=+localStorage.getItem("smartspend_budget")||2500}catch(e){}
+const categoryEmoji={Food:"🍔",Transport:"🚕",Shopping:"🛍️",Bills:"💡",Entertainment:"🎮",Health:"💊",Work:"💼",Other:"📦"};
+$("date").value=new Date().toISOString().slice(0,10);$("budgetInput").value=budget;
+function t(k){return translations[lang][k]}
+function money(v){return new Intl.NumberFormat(lang==="ar"?"ar":"en",{maximumFractionDigits:2}).format(v)+" "+currency}
+function totalMonth(){let m=new Date().toISOString().slice(0,7);return expenses.filter(e=>e.date.startsWith(m)).reduce((s,e)=>s+e.amount,0)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function expenseRow(e,i){return `<div class="list-item"><div class="emoji">${categoryEmoji[e.category]||"📦"}</div><div class="iteminfo"><strong>${esc(e.desc)}</strong><small>${esc(translations[lang].categories[e.category]||e.category)} · ${esc(e.date)}</small></div><span class="amount">${money(e.amount)}</span><button class="delete" data-delete="${i}" title="${t("delete")}">×</button></div>`}
+function save(){try{localStorage.setItem("smartspend_expenses",JSON.stringify(expenses));localStorage.setItem("smartspend_budget",budget)}catch(e){}}
+function render(){
+let total=totalMonth(),remain=budget-total,p=Math.min(100,budget?total/budget*100:0);
+$("total").textContent=money(total);$("budgetVal").textContent=money(budget);$("remain").textContent=money(remain);
+$("percent").textContent=Math.round(p)+"%";$("fill").style.width=p+"%";
+$("budgetNote").textContent=remain<0?t("over").replace("{r}",money(-remain)):t("insight").replace("{n}",expenses.length).replace("{r}",money(remain));
+$("insight").textContent=remain<0?t("over").replace("{r}",money(-remain)):t("insight").replace("{n}",expenses.length).replace("{r}",money(remain));
+let recent=[...expenses].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,4);
+$("recent").innerHTML=recent.length?recent.map(e=>expenseRow(e,expenses.indexOf(e))).join(""):`<div class="empty">${t("empty")}</div>`;
+let q=$("search").value.toLowerCase(),items=expenses.map((e,i)=>({...e,i})).filter(e=>(e.desc+" "+e.category).toLowerCase().includes(q)).sort((a,b)=>b.date.localeCompare(a.date));
+$("list").innerHTML=items.length?items.map(e=>expenseRow(e,e.i)).join(""):`<div class="empty">${t("searchEmpty")}</div>`;
+let days=[];for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);let ds=d.toISOString().slice(0,10);days.push({label:t("days")[d.getDay()],value:expenses.filter(e=>e.date===ds).reduce((s,e)=>s+e.amount,0)})}
+let max=Math.max(1,...days.map(d=>d.value));$("chart").innerHTML=days.map(d=>`<div class="col"><div class="shape" style="height:${Math.max(3,d.value/max*85)}%"></div><small>${d.label}</small></div>`).join("");
+}
+function setLang(){document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";$("lang").textContent=lang==="ar"?"EN":"عربي";root.querySelectorAll("[data-t]").forEach(el=>{let k=el.dataset.t;if(translations[lang][k])el.textContent=translations[lang][k]});let cat=$("category");[...cat.options].forEach(o=>o.textContent=translations[lang].categories[o.value]);$("desc").placeholder=lang==="ar"?"وصف المصروف، مثال: قهوة":"Expense description, e.g. coffee";$("amount").placeholder=lang==="ar"?"المبلغ":"Amount";$("search").placeholder=lang==="ar"?"بحث عن مصروف...":"Search expenses...";$("budgetInput").placeholder=lang==="ar"?"الميزانية":"Budget";render()}
+const root=document.getElementById("smartspend");
+root.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>{root.querySelectorAll("section").forEach(s=>s.classList.add("hidden"));$(b.dataset.page).classList.remove("hidden");root.querySelectorAll("[data-page]").forEach(x=>x.classList.toggle("active",x===b))}));
+root.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>root.querySelector('[data-page="'+b.dataset.go+'"]').click()));
+$("expenseForm").addEventListener("submit",e=>{e.preventDefault();let amount=+$("amount").value;if(amount<=0)return;expenses.push({desc:$("desc").value.trim(),amount,category:$("category").value,date:$("date").value});save();$("desc").value="";$("amount").value="";render();$("expenses").classList.remove("hidden");$("home").classList.add("hidden");root.querySelectorAll("[data-page]").forEach(x=>x.classList.toggle("active",x.dataset.page==="expenses"))});
+$("budgetForm").addEventListener("submit",e=>{e.preventDefault();budget=Math.max(1,+$("budgetInput").value);save();render()});
+$("search").addEventListener("input",render);
+root.addEventListener("click",e=>{let b=e.target.closest("[data-delete]");if(b){expenses.splice(+b.dataset.delete,1);save();render()}});
+$("lang").addEventListener("click",()=>{lang=lang==="ar"?"en":"ar";setLang()});
+$("export").addEventListener("click",()=>{let rows=[["Description","Amount","Category","Date"],...expenses.map(e=>[e.desc,e.amount,e.category,e.date])];let csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n");let blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="smartspend-expenses.csv";a.click();URL.revokeObjectURL(url)});
+render();
+if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body></html>
